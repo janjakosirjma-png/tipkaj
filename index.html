@@ -1207,6 +1207,18 @@ body.tipkajContrast .resultsGroup #accessibleResultsDetails[open]{
   padding-top:0!important;
 }
 </style>
+
+<style id="finger-count-readable">
+/* Ločeni števci napak, brez prekrivanja tudi na manjšem zaslonu. */
+.suppliedHands{container-type:inline-size;isolation:isolate}
+.suppliedHands .finger-count{width:4.8cqw!important;height:4.8cqw!important;min-width:0!important;padding:0!important;box-sizing:border-box;line-height:1!important;font-family:Arial,sans-serif!important;font-size:2.65cqw!important;font-weight:700!important;white-space:nowrap;z-index:10!important;border-width:1px!important;box-shadow:none!important}
+.suppliedHands .finger-count[data-digits="3"]{font-size:2.3cqw!important}
+.suppliedHands .finger-count[data-digits="4"]{font-size:1.8cqw!important}
+.suppliedHands .finger-count[data-digits="5"]{font-size:1.45cqw!important}
+.suppliedHands #count-left-thumb{top:51.5%!important;left:52.7%!important}
+.suppliedHands #count-right-thumb{top:57.5%!important;left:57.8%!important}
+.suppliedHands .finger-count.error-hot{background:#ad3427;color:#fff}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -1454,6 +1466,7 @@ function renderFingerErrors(){
     const marker=el("count-"+f);
     if(!marker)continue;
     marker.textContent=String(n);
+    marker.dataset.digits=String(Math.min(5,String(n).length));
     marker.classList.remove('error-hot','error-mid','error-zero');
     if(!n)marker.classList.add('error-zero');
     else if(n===maximum)marker.classList.add('error-hot');
